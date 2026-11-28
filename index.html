@@ -34,20 +34,12 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* FULL-SCREEN PHOTO HERO */
+        /* FULL-SCREEN PHOTO HERO (NO DUPLICATE TEXT OVERLAY) */
         .hero {
             position: relative;
             min-height: 100vh;
             width: 100%;
-            background:
-                linear-gradient(
-                    180deg,
-                    rgba(19, 42, 28, 0.42) 0%,
-                    rgba(19, 42, 28, 0.08) 38%,
-                    rgba(19, 42, 28, 0.14) 68%,
-                    rgba(19, 42, 28, 0.62) 100%
-                ),
-                url('1795809668359.jpg') center center / cover no-repeat;
+            background: url('1795809668359.jpg') center center / cover no-repeat;
             background-color: var(--hunter);
             color: var(--white);
             display: flex;
@@ -61,16 +53,15 @@
         .nav-bar {
             position: relative;
             z-index: 30;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
+            display: flex;
             align-items: center;
+            justify-content: space-between;
             width: 100%;
             max-width: 1320px;
             margin: 0 auto;
         }
 
         .nav-left {
-            justify-self: start;
             display: flex;
             align-items: center;
             gap: 1.5rem;
@@ -80,7 +71,7 @@
             background: none;
             border: none;
             cursor: pointer;
-            padding: 6px 4px;
+            padding: 8px 6px;
             display: flex;
             flex-direction: column;
             gap: 5px;
@@ -112,38 +103,8 @@
             }
         }
 
-        /* CENTER MANDELLI CREST + WORDMARK */
-        .brand-crest {
-            justify-self: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-decoration: none;
-            color: var(--white);
-            text-shadow: 0 1px 10px rgba(19, 42, 28, 0.55);
-        }
-        .brand-crest svg {
-            width: 44px;
-            height: 68px;
-            margin-bottom: 5px;
-            stroke: var(--white);
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            filter: drop-shadow(0 1px 6px rgba(19, 42, 28, 0.55));
-        }
-        .brand-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.98rem;
-            letter-spacing: 0.32em;
-            font-weight: 400;
-            text-transform: uppercase;
-            padding-left: 0.32em;
-        }
-
         /* RIGHT ICONS */
         .nav-right {
-            justify-self: end;
             display: flex;
             align-items: center;
             gap: 1.15rem;
@@ -158,7 +119,6 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            filter: drop-shadow(0 1px 6px rgba(19, 42, 28, 0.55));
         }
 
         /* SLIDE-OUT LEFT DRAWER MENU */
@@ -238,25 +198,6 @@
             color: var(--hunter);
             border-top: 1px solid var(--ivory);
             padding-top: 1rem;
-        }
-
-        /* LOWER-THIRD HERO HEADLINE */
-        .hero-footer {
-            position: relative;
-            z-index: 20;
-            text-align: center;
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 0.5rem 0.75rem;
-        }
-        .hero-headline {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2.15rem, 5.4vw, 3.85rem);
-            font-style: italic;
-            font-weight: 400;
-            line-height: 1.15;
-            color: var(--white);
-            text-shadow: 0 2px 18px rgba(19, 42, 28, 0.75);
         }
 
         /* ABOUT SECTION */
@@ -428,29 +369,6 @@
                 </div>
             </div>
 
-            <a href="#top" class="brand-crest">
-                <svg viewBox="0 0 110 155" aria-hidden="true">
-                    <circle cx="38" cy="11" r="4.2" stroke-width="2.1" />
-                    <path d="M33,17 C31,22 31,29 33,34 L34,47 L38,47 L39,36 L41,47 L45,47 L45,32 C46,26 45,20 42,17 Z" stroke-width="2.1" />
-                    <path d="M42,18 C46,21 47,26 45,31" stroke-width="2" />
-                    <rect x="25" y="47" width="26" height="5" stroke-width="2.2" />
-                    <rect x="27" y="52" width="22" height="4" stroke-width="2" />
-                    <rect x="29" y="56" width="18" height="72" stroke-width="2.2" />
-                    <line x1="29" y1="68" x2="47" y2="68" stroke-width="2" />
-                    <line x1="29" y1="80" x2="47" y2="80" stroke-width="2" />
-                    <line x1="29" y1="92" x2="47" y2="92" stroke-width="2" />
-                    <line x1="29" y1="104" x2="47" y2="104" stroke-width="2" />
-                    <line x1="29" y1="116" x2="47" y2="116" stroke-width="2" />
-                    <polygon points="47,73 84,81 84,86 47,80" stroke-width="2.2" />
-                    <rect x="47" y="86" width="35" height="42" stroke-width="2.2" />
-                    <rect x="54" y="93" width="20" height="29" stroke-width="2" />
-                    <rect x="24" y="128" width="28" height="6" stroke-width="2.2" />
-                    <rect x="52" y="128" width="33" height="6" stroke-width="2.2" />
-                    <rect x="22" y="134" width="65" height="8" stroke-width="2.3" />
-                </svg>
-                <span class="brand-title">Mandelli</span>
-            </a>
-
             <div class="nav-right">
                 <a href="#contact" class="nav-icon" aria-label="Contact Us">
                     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
@@ -459,76 +377,5 @@
                 </a>
                 <a href="#about" class="nav-icon" aria-label="About Villa Mandelli">
                     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
-                    </svg>
-                </a>
-            </div>
-        </div>
-
-        <div class="hero-footer">
-            <h1 class="hero-headline">World leading polopony superstars</h1>
-        </div>
-    </header>
-
-    <section class="about-section" id="about">
-        <div class="about-container">
-            <span class="section-eyebrow">Fond. 1589 · Isola Rizza, Verona</span>
-            <h2 class="section-title">About Villa Mandelli</h2>
-
-            <p class="story-text">
-                <strong>VILLA MANDELLI</strong> is a magnificent 16th-century Venetian estate located in Isola Rizza, Verona, Italy. Founded in 1589 by the noble knight Andrea Mandelli, the estate has stood for over four centuries as a landmark of Renaissance design, Italianate gardens, and historic architecture.
-            </p>
-
-            <p class="story-text">
-                Throughout its storied past, the three-story manor, flanked by its signature arched <em>barchesse</em> and rare historic lemon house, has hosted some of history’s most illustrious figures—from Napoleon’s troops in 1796 to cultural legends like Maria Callas and Franco Zeffirelli. Enclosed by its original perimeter walls, grand rusticated pillars, and statuary, the estate’s sprawling parklands, majestic Lebanese cedars, and cypresses have been meticulously restored to their historical glory.
-            </p>
-
-            <div class="pull-quote">
-                “Where timeless Italian heritage meets the pinnacle of global polo.”
-            </div>
-
-            <p class="story-text">
-                Today, <strong>Villa Mandelli</strong> enters a prestigious new era. Beyond its standing as an architectural landmark, the estate is privately owned, managed, and driven by a world-leading polo professional and trainer of superstar athletes. Guided by a lifelong dedication to elite equestrian excellence, timeless Italian heritage meets the pinnacle of global polo—where legendary history is honored, and the future of equestrian champions is forged daily.
-            </p>
-        </div>
-    </section>
-
-    <section class="contact-section" id="contact">
-        <div class="contact-box">
-            <span class="section-eyebrow">Isola Rizza · Verona, Italy</span>
-            <h2 class="section-title">Contact Us</h2>
-            <p class="contact-sub">
-                Connect with Villa Mandelli for private inquiries regarding our polopony superstars, elite training program, and historic estate.
-            </p>
-            <a href="mailto:info@villamandelli.com?subject=Villa%20Mandelli%20Inquiry" class="cta-btn">Inquire Privately</a>
-        </div>
-    </section>
-
-    <footer>
-        <svg class="footer-crest" viewBox="0 0 110 155" aria-hidden="true">
-            <circle cx="38" cy="11" r="4.2" stroke-width="2.1" />
-            <path d="M33,17 C31,22 31,29 33,34 L34,47 L38,47 L39,36 L41,47 L45,47 L45,32 C46,26 45,20 42,17 Z" stroke-width="2.1" />
-            <rect x="25" y="47" width="26" height="5" stroke-width="2.2" />
-            <rect x="29" y="56" width="18" height="72" stroke-width="2.2" />
-            <polygon points="47,73 84,81 84,86 47,80" stroke-width="2.2" />
-            <rect x="47" y="86" width="35" height="42" stroke-width="2.2" />
-            <rect x="22" y="134" width="65" height="8" stroke-width="2.3" />
-        </svg>
-        <div class="footer-brand">Mandelli</div>
-        <div class="footer-links">
-            <a href="#top">Home</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact Us</a>
-        </div>
-        <p class="copyright">&copy; 2026 Villa Mandelli · Fond. 1589 · Isola Rizza, Verona, Italy</p>
-    </footer>
-
-    <script>
-        function toggleMenu() {
-            document.getElementById('drawer').classList.toggle('open');
-            document.getElementById('backdrop').classList.toggle('open');
-        }
-    </script>
-
-</body>
-</html>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.37
+                            
