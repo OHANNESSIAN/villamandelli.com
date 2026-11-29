@@ -24,11 +24,8 @@
       padding: 0;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: var(--hunter-dark);
+    body {
+      background-color: var(--ivory);
       font-family: 'Montserrat', sans-serif;
       color: var(--text-main);
     }
@@ -40,10 +37,10 @@
       left: 0;
       width: 100%;
       z-index: 200;
-      background: rgba(27, 59, 43, 0.9);
+      background: rgba(27, 59, 43, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(181, 148, 91, 0.45);
-      padding: 0.75rem 0.75rem;
+      padding: 0.75rem;
     }
 
     .menu-list {
@@ -69,7 +66,6 @@
       padding: 0.35rem 0.4rem;
       cursor: pointer;
       border-bottom: 2px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
     .menu-btn:hover,
@@ -78,37 +74,14 @@
       border-bottom-color: var(--gold);
     }
 
-    /* Full-Page Image Across Entire Screen */
-    .full-screen {
-      width: 100vw;
-      height: 100dvh;
-      position: relative;
-      overflow: hidden;
-    }
-
+    /* Full-Page Image Using Exact Same Img Path That Worked */
     .page-photo {
-      width: 100%;
-      height: 100%;
       display: block;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
       object-fit: cover;
       object-position: center;
-    }
-
-    .missing-note {
-      display: none;
-      position: fixed;
-      bottom: 1rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      background: rgba(250, 247, 242, 0.96);
-      color: var(--hunter);
-      border: 1px solid var(--gold);
-      border-radius: 6px;
-      padding: 0.65rem 1rem;
-      font-size: 0.8rem;
-      text-align: center;
-      max-width: 90vw;
     }
 
     /* Slide-Down Information Drawer */
@@ -117,6 +90,7 @@
       top: 48px;
       left: 0;
       width: 100%;
+      max-height: calc(100vh - 48px);
       max-height: calc(100dvh - 48px);
       overflow-y: auto;
       z-index: 150;
@@ -134,12 +108,9 @@
     .drawer-inner {
       max-width: 760px;
       margin: 0 auto;
-      position: relative;
     }
 
     .close-btn {
-      position: sticky;
-      top: 0;
       float: right;
       background-color: var(--cream);
       border: 1px solid rgba(181, 148, 91, 0.45);
@@ -171,5 +142,13 @@
       font-weight: 600;
       text-align: center;
       color: var(--hunter);
-      margin-bottom
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1
       
