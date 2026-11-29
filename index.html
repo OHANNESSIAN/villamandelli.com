@@ -1,381 +1,330 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VILLA MANDELLI — World Leading Polopony Superstars</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --hunter: #1C3B28;
-            --hunter-deep: #132A1C;
-            --cream: #F7F3EB;
-            --ivory: #EFE9DD;
-            --terracotta: #C6735B;
-            --gold: #B89B62;
-            --white: #FFFFFF;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Villa Mandelli — Isola Rizza, Verona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #faf7f2;
+      --cream: #f2ece1;
+      --hunter: #1b3b2b;
+      --hunter-dark: #12281d;
+      --gold: #b5945b;
+      --text-main: #233029;
+      --text-muted: #526159;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--cream);
-            color: var(--hunter-deep);
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
+    body {
+      background-color: var(--ivory);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-        /* FULL-SCREEN PHOTO HERO (NO DUPLICATE TEXT OVERLAY) */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            width: 100%;
-            background: url('1795809668359.jpg') center center / cover no-repeat;
-            background-color: var(--hunter);
-            color: var(--white);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 1.35rem 1.5rem 2.75rem;
-            overflow: hidden;
-        }
+    /* Navigation Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--hunter);
+      border-bottom: 1px solid rgba(181, 148, 91, 0.35);
+      padding: 0.9rem 1.25rem;
+    }
 
-        /* TOP NAVIGATION BAR */
-        .nav-bar {
-            position: relative;
-            z-index: 30;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            max-width: 1320px;
-            margin: 0 auto;
-        }
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+    }
 
-        .hamburger {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 8px 6px;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 1.5px;
-            background-color: var(--white);
-        }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
 
-        .top-nav-links {
-            display: none;
-            align-items: center;
-            gap: 1.5rem;
-        }
-        .top-nav-links a {
-            color: var(--white);
-            text-decoration: none;
-            font-size: 0.72rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            text-shadow: 0 1px 8px rgba(19, 42, 28, 0.5);
-        }
+    .nav-links a {
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
 
-        @media (min-width: 860px) {
-            .top-nav-links {
-                display: flex;
-            }
-        }
+    .nav-links a:hover {
+      color: var(--gold);
+    }
 
-        /* RIGHT ICONS */
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 1.15rem;
-        }
-        .nav-icon {
-            background: none;
-            border: none;
-            color: var(--white);
-            cursor: pointer;
-            padding: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-        }
+    /* Mobile Menu Button */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(250, 247, 242, 0.4);
+      border-radius: 4px;
+      color: var(--ivory);
+      padding: 0.45rem 0.7rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
 
-        /* SLIDE-OUT LEFT DRAWER MENU */
-        .drawer-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(19, 42, 28, 0.55);
-            z-index: 90;
-        }
-        .drawer-backdrop.open {
-            display: block;
-        }
-        .nav-drawer {
-            position: fixed;
-            top: 0;
-            left: -300px;
-            width: 285px;
-            max-width: 82vw;
-            height: 100vh;
-            background-color: var(--cream);
-            color: var(--hunter-deep);
-            z-index: 100;
-            padding: 2rem 1.75rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: left 0.3s ease;
-            border-right: 1px solid var(--gold);
-        }
-        .nav-drawer.open {
-            left: 0;
-        }
-        .drawer-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid var(--ivory);
-            margin-bottom: 1.5rem;
-        }
-        .drawer-label {
-            font-size: 0.72rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--terracotta);
-            font-weight: 500;
-        }
-        .drawer-close {
-            background: none;
-            border: none;
-            font-size: 1.6rem;
-            line-height: 1;
-            color: var(--hunter);
-            cursor: pointer;
-        }
-        .drawer-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1.15rem;
-        }
-        .drawer-links a {
-            text-decoration: none;
-            color: var(--hunter-deep);
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            font-style: italic;
-        }
-        .drawer-links a:hover {
-            color: var(--terracotta);
-        }
-        .drawer-footer {
-            font-size: 0.72rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--hunter);
-            border-top: 1px solid var(--ivory);
-            padding-top: 1rem;
-        }
+    /* Hero Section — Full Uncropped Image on Mobile & Desktop */
+    .hero {
+      width: 100%;
+      background-color: var(--hunter-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
 
-        /* ABOUT SECTION */
-        .about-section {
-            padding: 5.5rem 1.5rem;
-            background-color: var(--cream);
-        }
-        .about-container {
-            max-width: 720px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .section-eyebrow {
-            font-size: 0.74rem;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: var(--terracotta);
-            font-weight: 500;
-            margin-bottom: 0.85rem;
-            display: block;
-        }
-        .section-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2.1rem, 4.5vw, 3rem);
-            font-weight: 400;
-            letter-spacing: 0.06em;
-            color: var(--hunter);
-            margin-bottom: 2.25rem;
-            text-transform: uppercase;
-        }
-        .story-text {
-            font-size: 1rem;
-            line-height: 1.85;
-            color: var(--hunter-deep);
-            font-weight: 300;
-            margin-bottom: 1.6rem;
-            text-align: left;
-        }
-        .story-text strong {
-            font-weight: 500;
-            color: var(--hunter);
-        }
-        .pull-quote {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.5rem;
-            font-style: italic;
-            line-height: 1.5;
-            color: var(--hunter);
-            border-top: 1px solid var(--gold);
-            border-bottom: 1px solid var(--gold);
-            padding: 1.5rem 1rem;
-            margin: 2.5rem 0;
-        }
+    .hero img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 88vh;
+      object-fit: contain;
+    }
 
-        /* CONTACT US SECTION */
-        .contact-section {
-            padding: 5rem 1.5rem;
-            background-color: var(--ivory);
-            text-align: center;
-            border-top: 1px solid rgba(184, 155, 98, 0.35);
-        }
-        .contact-box {
-            max-width: 640px;
-            margin: 0 auto;
-        }
-        .contact-sub {
-            font-size: 0.96rem;
-            line-height: 1.8;
-            color: var(--hunter-deep);
-            font-weight: 300;
-            margin-bottom: 2rem;
-        }
-        .cta-btn {
-            display: inline-block;
-            background-color: var(--hunter);
-            color: var(--white);
-            text-decoration: none;
-            padding: 1rem 2.6rem;
-            font-size: 0.76rem;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            border: 1px solid var(--hunter);
-            transition: background-color 0.25s ease, border-color 0.25s ease;
-        }
-        .cta-btn:hover {
-            background-color: var(--terracotta);
-            border-color: var(--terracotta);
-        }
+    /* Content Sections */
+    section {
+      padding: 4rem 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
 
-        /* FOOTER */
-        footer {
-            background-color: var(--hunter);
-            color: var(--cream);
-            padding: 3.75rem 1.5rem 2.75rem;
-            text-align: center;
-        }
-        .footer-crest {
-            width: 36px;
-            height: 54px;
-            stroke: var(--cream);
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            margin: 0 auto 0.75rem;
-            display: block;
-        }
-        .footer-brand {
-            font-size: 0.92rem;
-            letter-spacing: 0.32em;
-            text-transform: uppercase;
-            margin-bottom: 1.75rem;
-            padding-left: 0.32em;
-        }
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.75rem;
-            flex-wrap: wrap;
-            margin-bottom: 2.25rem;
-        }
-        .footer-links a {
-            color: var(--ivory);
-            text-decoration: none;
-            font-size: 0.72rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-        }
-        .footer-links a:hover {
-            color: var(--gold);
-        }
-        .copyright {
-            font-size: 0.7rem;
-            letter-spacing: 0.12em;
-            color: rgba(247, 243, 235, 0.7);
-        }
-    </style>
+    .section-tag {
+      display: block;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 2.85rem);
+      font-weight: 600;
+      text-align: center;
+      color: var(--hunter);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: clamp(0.98rem, 2.5vw, 1.06rem);
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+
+    .divider {
+      width: 64px;
+      height: 1px;
+      background-color: var(--gold);
+      margin: 0 auto 2rem auto;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.25rem;
+    }
+
+    .card {
+      background-color: var(--cream);
+      border: 1px solid rgba(181, 148, 91, 0.3);
+      border-radius: 6px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--hunter);
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--hunter);
+      color: var(--ivory);
+      text-align: center;
+      padding: 2.75rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    footer p {
+      color: rgba(250, 247, 242, 0.82);
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* Mobile Responsive Menu */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--hunter-dark);
+        padding: 1.25rem 1.5rem;
+        gap: 1rem;
+        border-bottom: 1px solid rgba(181, 148, 91, 0.35);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 0.4rem 0;
+        font-size: 0.92rem;
+      }
+
+      section {
+        padding: 3rem 1.25rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="drawer-backdrop" id="backdrop" onclick="toggleMenu()"></div>
-    <nav class="nav-drawer" id="drawer" aria-label="Primary Navigation">
-        <div>
-            <div class="drawer-top">
-                <span class="drawer-label">Fond. 1589</span>
-                <button class="drawer-close" onclick="toggleMenu()" aria-label="Close Menu">&times;</button>
-            </div>
-            <ul class="drawer-links">
-                <li><a href="#top" onclick="toggleMenu()">Home</a></li>
-                <li><a href="#about" onclick="toggleMenu()">About Villa Mandelli</a></li>
-                <li><a href="#contact" onclick="toggleMenu()">Contact Us</a></li>
-            </ul>
-        </div>
-        <div class="drawer-footer">
-            Isola Rizza · Verona, Italy
-        </div>
-    </nav>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">Villa Mandelli</a>
+      <button class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="navMenu">
+        Menu ☰
+      </button>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#estate">The Estate</a></li>
+        <li><a href="#equestrian">Polo &amp; Equestrian</a></li>
+        <li><a href="#location">Verona, Italy</a></li>
+        <li><a href="#contact">Inquiries</a></li>
+      </ul>
+    </div>
+  </header>
 
-    <header class="hero" id="top">
-        <div class="nav-bar">
-            <div class="nav-left">
-                <button class="hamburger" onclick="toggleMenu()" aria-label="Open Menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <div class="top-nav-links">
-                    <a href="#about">About</a>
-                    <a href="#contact">Contact Us</a>
-                </div>
-            </div>
+  <main>
+    <div class="hero">
+      <img src="1795809668359.jpg" alt="Villa Mandelli — Isola Rizza, Verona" />
+    </div>
 
-            <div class="nav-right">
-                <a href="#contact" class="nav-icon" aria-label="Contact Us">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
-                    </svg>
-                </a>
-                <a href="#about" class="nav-icon" aria-label="About Villa Mandelli">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.37
-                            
+    <section id="estate">
+      <span class="section-tag">Founded 1589</span>
+      <h2>A Historic Venetian Country Estate</h2>
+      <div class="divider"></div>
+      <p>
+        Set amidst the serene countryside of Isola Rizza in the Province of Verona, Villa Mandelli unites centuries of architectural heritage with private grounds dedicated to sport, horsemanship, and refined Italian living.
+      </p>
+    </section>
+
+    <section id="equestrian">
+      <span class="section-tag">Equestrian &amp; Polo</span>
+      <h2>Private Polo &amp; Training Grounds</h2>
+      <div class="divider"></div>
+      <div class="grid">
+        <div class="card">
+          <h3>Polo &amp; Conditioning</h3>
+          <p>Dedicated grounds and conditioning tracks designed for polo ponies and sport horses in Northern Italy.</p>
+        </div>
+        <div class="card">
+          <h3>Stabling &amp; Care</h3>
+          <p>Thoughtfully appointed stables, paddocks, and daily equine management tailored to performance horses.</p>
+        </div>
+        <div class="card">
+          <h3>Private Hospitality</h3>
+          <p>An intimate setting welcoming riders, guests, and equestrian gatherings in the heart of Veneto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="location">
+      <span class="section-tag">Isola Rizza &bull; Verona</span>
+      <h2>In the Heart of Veneto</h2>
+      <div class="divider"></div>
+      <p>
+        Minutes from historic Verona and within easy reach of Venice, Lake Garda, and Milan, Villa Mandelli offers quiet privacy surrounded by agricultural estates and open riding country.
+      </p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p><strong>VILLA MANDELLI</strong> &mdash; Via Mandella, Isola Rizza (VR), Italy</p>
+    <p>Private Inquiries: <a href="mailto:info@villamandelli.com">info@villamandelli.com</a></p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', isOpen);
+      menuBtn.textContent = isOpen ? 'Close ✕' : 'Menu ☰';
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = 'Menu ☰';
+      });
+    });
+  </script>
+
+</body>
+</html>
