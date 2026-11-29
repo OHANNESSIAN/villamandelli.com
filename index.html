@@ -36,72 +36,10 @@
       overflow-x: hidden;
     }
 
-    /* Navigation Bar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background-color: var(--hunter);
-      border-bottom: 1px solid rgba(181, 148, 91, 0.35);
-      padding: 0.9rem 1.25rem;
-    }
-
-    .nav-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ivory);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--ivory);
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    /* Mobile Menu Button */
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: 1px solid rgba(250, 247, 242, 0.4);
-      border-radius: 4px;
-      color: var(--ivory);
-      padding: 0.45rem 0.7rem;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    /* Hero Section — Full Uncropped Image on Mobile & Desktop */
+    /* Hero Section — Full Uncropped Image Right at the Top */
     .hero {
       width: 100%;
-      background-color: var(--hunter-dark);
+      background-color: var(--ivory);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -112,8 +50,42 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: 88vh;
+      max-height: 92vh;
       object-fit: contain;
+    }
+
+    /* Clean Subtle Navigation Strip Below Hero */
+    nav.sub-nav {
+      background-color: var(--ivory);
+      border-bottom: 1px solid rgba(181, 148, 91, 0.3);
+      padding: 0.95rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-links {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--hunter);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
     }
 
     /* Content Sections */
@@ -140,191 +112,4 @@
       font-weight: 600;
       text-align: center;
       color: var(--hunter);
-      margin-bottom: 1.5rem;
-      line-height: 1.2;
-    }
-
-    p {
-      font-size: clamp(0.98rem, 2.5vw, 1.06rem);
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
-      text-align: center;
-    }
-
-    .divider {
-      width: 64px;
-      height: 1px;
-      background-color: var(--gold);
-      margin: 0 auto 2rem auto;
-    }
-
-    /* Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2.25rem;
-    }
-
-    .card {
-      background-color: var(--cream);
-      border: 1px solid rgba(181, 148, 91, 0.3);
-      border-radius: 6px;
-      padding: 2rem 1.5rem;
-      text-align: center;
-    }
-
-    .card h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      color: var(--hunter);
-      margin-bottom: 0.75rem;
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      margin-bottom: 0;
-    }
-
-    /* Footer */
-    footer {
-      background-color: var(--hunter);
-      color: var(--ivory);
-      text-align: center;
-      padding: 2.75rem 1.5rem;
-      margin-top: 2rem;
-    }
-
-    footer p {
-      color: rgba(250, 247, 242, 0.82);
-      font-size: 0.85rem;
-      margin-bottom: 0.4rem;
-    }
-
-    footer a {
-      color: var(--gold);
-      text-decoration: none;
-    }
-
-    /* Mobile Responsive Menu */
-    @media (max-width: 768px) {
-      .menu-toggle {
-        display: inline-block;
-      }
-
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: var(--hunter-dark);
-        padding: 1.25rem 1.5rem;
-        gap: 1rem;
-        border-bottom: 1px solid rgba(181, 148, 91, 0.35);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links a {
-        display: block;
-        padding: 0.4rem 0;
-        font-size: 0.92rem;
-      }
-
-      section {
-        padding: 3rem 1.25rem;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="nav-container">
-      <a href="#" class="brand">Villa Mandelli</a>
-      <button class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="navMenu">
-        Menu ☰
-      </button>
-      <ul class="nav-links" id="navMenu">
-        <li><a href="#estate">The Estate</a></li>
-        <li><a href="#equestrian">Polo &amp; Equestrian</a></li>
-        <li><a href="#location">Verona, Italy</a></li>
-        <li><a href="#contact">Inquiries</a></li>
-      </ul>
-    </div>
-  </header>
-
-  <main>
-    <div class="hero">
-      <img src="1795809668359.jpg" alt="Villa Mandelli — Isola Rizza, Verona" />
-    </div>
-
-    <section id="estate">
-      <span class="section-tag">Founded 1589</span>
-      <h2>A Historic Venetian Country Estate</h2>
-      <div class="divider"></div>
-      <p>
-        Set amidst the serene countryside of Isola Rizza in the Province of Verona, Villa Mandelli unites centuries of architectural heritage with private grounds dedicated to sport, horsemanship, and refined Italian living.
-      </p>
-    </section>
-
-    <section id="equestrian">
-      <span class="section-tag">Equestrian &amp; Polo</span>
-      <h2>Private Polo &amp; Training Grounds</h2>
-      <div class="divider"></div>
-      <div class="grid">
-        <div class="card">
-          <h3>Polo &amp; Conditioning</h3>
-          <p>Dedicated grounds and conditioning tracks designed for polo ponies and sport horses in Northern Italy.</p>
-        </div>
-        <div class="card">
-          <h3>Stabling &amp; Care</h3>
-          <p>Thoughtfully appointed stables, paddocks, and daily equine management tailored to performance horses.</p>
-        </div>
-        <div class="card">
-          <h3>Private Hospitality</h3>
-          <p>An intimate setting welcoming riders, guests, and equestrian gatherings in the heart of Veneto.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="location">
-      <span class="section-tag">Isola Rizza &bull; Verona</span>
-      <h2>In the Heart of Veneto</h2>
-      <div class="divider"></div>
-      <p>
-        Minutes from historic Verona and within easy reach of Venice, Lake Garda, and Milan, Villa Mandelli offers quiet privacy surrounded by agricultural estates and open riding country.
-      </p>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <p><strong>VILLA MANDELLI</strong> &mdash; Via Mandella, Isola Rizza (VR), Italy</p>
-    <p>Private Inquiries: <a href="mailto:info@villamandelli.com">info@villamandelli.com</a></p>
-  </footer>
-
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navMenu = document.getElementById('navMenu');
-
-    menuBtn.addEventListener('click', () => {
-      const isOpen = navMenu.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', isOpen);
-      menuBtn.textContent = isOpen ? 'Close ✕' : 'Menu ☰';
-    });
-
-    navMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.textContent = 'Menu ☰';
-      });
-    });
-  </script>
-
-</body>
-</html>
+      
