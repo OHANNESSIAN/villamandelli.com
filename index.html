@@ -4,48 +4,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Villa Mandelli — Isola Rizza, Verona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#12281d;font-family:sans-serif;overflow:hidden}
 
-/* Blurred copy fills the screen so the photo bleeds top and bottom */
-.bg{position:fixed;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);
-object-fit:cover;filter:blur(22px) brightness(.65);z-index:0}
+/* Full-bleed photo, top to bottom */
+.bg{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;
+object-position:center;z-index:0}
+.shade{position:fixed;inset:0;z-index:1;pointer-events:none;
+background:linear-gradient(to bottom,rgba(10,25,18,.55),rgba(10,25,18,0) 30%,rgba(10,25,18,0) 60%,rgba(10,25,18,.9))}
 
-/* Sharp full photo with faded edges */
-.hero{position:fixed;top:50%;left:0;width:100%;height:auto;
-transform:translateY(-55%);z-index:1;
--webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)}
+/* Mission statement: stays on every page */
+.mission{position:fixed;left:0;width:100%;top:15%;z-index:5;text-align:center;
+padding:0 24px;pointer-events:none;color:#fff;
+font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-style:italic;
+font-size:30px;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 
 /* Footer */
 footer{position:fixed;left:0;bottom:0;width:100%;z-index:10;text-align:center;
 padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));
-background:linear-gradient(to bottom,rgba(18,40,29,0),rgba(18,40,29,.92) 40%);
 color:#e6dfd0;font-size:12px;line-height:1.7;letter-spacing:.5px}
 footer strong{color:#b5945b;letter-spacing:2px;font-size:12px}
 footer a{color:#faf7f2;text-decoration:none}
 footer small{display:block;opacity:.6;font-size:11px;margin-top:4px}
 
 /* Hamburger */
-#burger{position:fixed;top:12px;left:12px;z-index:30;width:40px;height:40px;
-background:rgba(18,40,29,.55);border:1px solid #b5945b;border-radius:6px;cursor:pointer;
-display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 9px}
-#burger span{display:block;height:2px;background:#faf7f2;border-radius:2px}
+#burger{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:40;
+width:44px;height:44px;background:rgba(18,40,29,.6);border:1px solid #b5945b;
+border-radius:6px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;
+align-items:center;gap:5px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#burger span{display:block;width:22px;height:2px;background:#faf7f2;border-radius:2px;pointer-events:none}
 
 /* Left menu */
-#menu{position:fixed;top:0;left:0;height:100%;width:210px;z-index:25;
-background:rgba(18,40,29,.95);padding:70px 20px 20px;
-transform:translateX(-100%);transition:transform .25s}
-#menu.open{transform:translateX(0)}
+#menu{position:fixed;top:0;left:0;height:100%;width:220px;z-index:35;
+background:rgba(18,40,29,.97);padding:80px 20px 20px;
+visibility:hidden;transform:translateX(-100%);
+transition:transform .25s,visibility .25s}
+body.menu-open #menu{visibility:visible;transform:translateX(0)}
+#scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.35);display:none}
+body.menu-open #scrim{display:block}
 #menu button{display:block;width:100%;text-align:left;background:none;border:none;
 color:#faf7f2;font-size:13px;font-weight:700;letter-spacing:1.5px;padding:14px 0;
-border-bottom:1px solid rgba(181,148,91,.3);cursor:pointer}
+border-bottom:1px solid rgba(181,148,91,.3);cursor:pointer;touch-action:manipulation}
 #menu button.active{color:#b5945b}
 
 /* Content card */
-.drawer{display:none;position:fixed;top:60px;left:12px;right:12px;max-height:42dvh;
-overflow-y:auto;z-index:20;background:rgba(18,40,29,.88);border:1px solid #b5945b;
+.drawer{display:none;position:fixed;top:70px;left:12px;right:12px;max-height:50dvh;
+overflow-y:auto;z-index:20;background:rgba(18,40,29,.9);border:1px solid #b5945b;
 border-radius:8px;padding:18px;color:#faf7f2}
 .drawer.open{display:block}
 .close{float:right;background:none;border:1px solid #b5945b;color:#b5945b;
@@ -59,20 +66,23 @@ strong{color:#b5945b}
 </head>
 <body>
 
-<img class="bg" src="1795809668359.jpg" alt="">
-<img class="hero" src="1795809668359.jpg" alt="Villa Mandelli">
+<img class="bg" src="1795809668359.jpg" alt="Villa Mandelli">
+<div class="shade"></div>
 
-<button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="mission">World leading polopony superstars</div>
+
+<button id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+<div id="scrim"></div>
 
 <div id="menu">
-<button class="active" data-t="home">VM HOME</button>
-<button data-t="history">HISTORY</button>
-<button data-t="about">ABOUT</button>
-<button data-t="inquire">INQUIRE</button>
+<button type="button" class="active" data-t="home">VM HOME</button>
+<button type="button" data-t="history">HISTORY</button>
+<button type="button" data-t="about">ABOUT</button>
+<button type="button" data-t="inquire">INQUIRE</button>
 </div>
 
 <div class="drawer" id="drawer">
-<button class="close" id="closeBtn">CLOSE</button>
+<button type="button" class="close" id="closeBtn">CLOSE</button>
 
 <div class="panel" id="p-history">
 <h2>Founded 1589 — A Historic Venetian Country Estate</h2>
@@ -97,4 +107,42 @@ strong{color:#b5945b}
 <footer>
 <strong>VILLA MANDELLI</strong><br>
 Via Mandella, Isola Rizza (VR), Italy<br>
-<a href=
+<a href="mailto:info@villamandelli.com">info@villamandelli.com</a>
+<small>© 2026 Villa Mandelli. All rights reserved.</small>
+</footer>
+
+<script>
+(function(){
+  var body=document.body,
+      drawer=document.getElementById('drawer'),
+      btns=document.querySelectorAll('#menu button'),
+      panels=document.querySelectorAll('.panel');
+
+  function toggleMenu(e){
+    if(e){e.preventDefault();}
+    body.classList.toggle('menu-open');
+  }
+  function closeMenu(){body.classList.remove('menu-open');}
+
+  function go(t){
+    closeMenu();
+    panels.forEach(function(x){x.classList.remove('active');});
+    if(t==='home'){drawer.classList.remove('open');}
+    else{
+      document.getElementById('p-'+t).classList.add('active');
+      drawer.classList.add('open');
+      drawer.scrollTop=0;
+    }
+    btns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-t')===t);});
+  }
+
+  document.getElementById('burger').addEventListener('click',toggleMenu);
+  document.getElementById('scrim').addEventListener('click',closeMenu);
+  document.getElementById('closeBtn').addEventListener('click',function(){go('home');});
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){go(b.getAttribute('data-t'));});
+  });
+})();
+</script>
+</body>
+</html>
