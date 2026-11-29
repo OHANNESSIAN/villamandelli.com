@@ -6,63 +6,97 @@
 <title>Villa Mandelli — Isola Rizza, Verona</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#12281d;font-family:sans-serif;color:#233029}
-nav{position:fixed;top:0;left:0;width:100%;z-index:20;background:rgba(27,59,43,.92);border-bottom:1px solid #b5945b;display:flex;justify-content:center;gap:14px;padding:11px 8px}
-nav button{background:none;border:none;color:#faf7f2;font-size:11px;font-weight:700;letter-spacing:1.5px;cursor:pointer}
-nav button.active{color:#b5945b}
-.hero{display:block;width:100vw;height:100vh;height:100dvh;object-fit:cover}
-.drawer{display:none;position:fixed;top:40px;left:0;width:100%;max-height:calc(100dvh - 40px);overflow-y:auto;z-index:15;background:#faf7f2;border-bottom:2px solid #b5945b;padding:22px 18px 28px}
+html,body{height:100%;background:#12281d;font-family:sans-serif}
+
+/* Whole image, never cropped, fixed behind everything */
+.hero{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;z-index:0}
+
+/* Hamburger */
+#burger{position:fixed;top:12px;left:12px;z-index:30;width:40px;height:40px;
+background:rgba(18,40,29,.55);border:1px solid #b5945b;border-radius:6px;cursor:pointer;
+display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 9px}
+#burger span{display:block;height:2px;background:#faf7f2;border-radius:2px}
+
+/* Left menu */
+#menu{position:fixed;top:0;left:0;height:100%;width:210px;z-index:25;
+background:rgba(18,40,29,.95);padding:70px 20px 20px;
+transform:translateX(-100%);transition:transform .25s}
+#menu.open{transform:translateX(0)}
+#menu button{display:block;width:100%;text-align:left;background:none;border:none;
+color:#faf7f2;font-size:13px;font-weight:700;letter-spacing:1.5px;padding:14px 0;
+border-bottom:1px solid rgba(181,148,91,.3);cursor:pointer}
+#menu button.active{color:#b5945b}
+
+/* Content card — sits at top so the image and mission text stay visible */
+.drawer{display:none;position:fixed;top:60px;left:12px;right:12px;max-height:42dvh;
+overflow-y:auto;z-index:20;background:rgba(18,40,29,.88);border:1px solid #b5945b;
+border-radius:8px;padding:18px;color:#faf7f2}
 .drawer.open{display:block}
-.wrap{max-width:720px;margin:0 auto;text-align:center}
-.close{float:right;background:#f2ece1;border:1px solid #b5945b;color:#1b3b2b;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer}
-h2{color:#1b3b2b;font-size:24px;margin:10px 0 12px;clear:both}
-p{color:#44524a;line-height:1.65;margin-bottom:12px;font-size:15px}
+.close{float:right;background:none;border:1px solid #b5945b;color:#b5945b;
+padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700;cursor:pointer}
+h2{color:#faf7f2;font-size:20px;margin:10px 0 12px;clear:both}
+p{color:#e6dfd0;line-height:1.6;margin-bottom:10px;font-size:14px}
+strong{color:#b5945b}
 .panel{display:none}
 .panel.active{display:block}
 </style>
 </head>
 <body>
-<nav>
+
+<img class="hero" src="1795809668359.jpg" alt="Villa Mandelli">
+
+<button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+
+<div id="menu">
 <button class="active" data-t="home">VM HOME</button>
 <button data-t="history">HISTORY</button>
 <button data-t="about">ABOUT</button>
 <button data-t="inquire">INQUIRE</button>
-</nav>
-<img class="hero" src="1795809668359.jpg" alt="Villa Mandelli">
+</div>
+
 <div class="drawer" id="drawer">
-<div class="wrap">
 <button class="close" id="closeBtn">CLOSE</button>
+
 <div class="panel" id="p-history">
 <h2>Founded 1589 — A Historic Venetian Country Estate</h2>
 <p>Set amidst the serene countryside of Isola Rizza in the Province of Verona, Villa Mandelli unites centuries of architectural heritage with private grounds dedicated to sport, horsemanship, and refined Italian living.</p>
 <p>Minutes from historic Verona and within easy reach of Venice, Lake Garda, and Milan, Villa Mandelli offers quiet privacy surrounded by agricultural estates and open riding country in the heart of Veneto.</p>
 </div>
+
 <div class="panel" id="p-about">
-<h2>Private Polo & Training Grounds</h2>
-<p><strong>Polo & Conditioning:</strong> Dedicated grounds and conditioning tracks designed for polo ponies and sport horses in Northern Italy.</p>
-<p><strong>Stabling & Care:</strong> Thoughtfully appointed stables, paddocks, and daily equine management tailored to performance horses.</p>
+<h2>Private Polo &amp; Training Grounds</h2>
+<p><strong>Polo &amp; Conditioning:</strong> Dedicated grounds and conditioning tracks designed for polo ponies and sport horses in Northern Italy.</p>
+<p><strong>Stabling &amp; Care:</strong> Thoughtfully appointed stables, paddocks, and daily equine management tailored to performance horses.</p>
 <p><strong>Private Hospitality:</strong> An intimate setting welcoming riders, guests, and equestrian gatherings in the heart of Veneto.</p>
 </div>
+
 <div class="panel" id="p-inquire">
-<h2>Inquiries & Location</h2>
-<p><strong>VILLA MANDELLI</strong>
-Via Mandella, Isola Rizza (VR), Italy</p>
+<h2>Inquiries &amp; Location</h2>
+<p><strong>VILLA MANDELLI</strong><br>Via Mandella, Isola Rizza (VR), Italy</p>
 <p>Private Inquiries: info@villamandelli.com</p>
 </div>
 </div>
-</div>
+
 <script>
-const btns=[...document.querySelectorAll('nav button')],drawer=document.getElementById('drawer'),panels=[...document.querySelectorAll('.panel')];
+const btns=[...document.querySelectorAll('#menu button')],
+drawer=document.getElementById('drawer'),
+menu=document.getElementById('menu'),
+panels=[...document.querySelectorAll('.panel')];
+
 function go(t){
-if(t==='home'){drawer.classList.remove('open');btns.forEach(b=>b.classList.toggle('active',b.dataset.t==='home'));return}
-const p=document.getElementById('p-'+t);
-if(drawer.classList.contains('open')&&p.classList.contains('active')){go('home');return}
-panels.forEach(x=>x.classList.remove('active'));
-p.classList.add('active');drawer.classList.add('open');drawer.scrollTop=0;
-btns.forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+  menu.classList.remove('open');
+  panels.forEach(x=>x.classList.remove('active'));
+  if(t==='home'){drawer.classList.remove('open')}
+  else{
+    document.getElementById('p-'+t).classList.add('active');
+    drawer.classList.add('open');
+    drawer.scrollTop=0;
+  }
+  btns.forEach(b=>b.classList.toggle('active',b.dataset.t===t));
 }
 btns.forEach(b=>b.onclick=()=>go(b.dataset.t));
 document.getElementById('closeBtn').onclick=()=>go('home');
+document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
 </script>
 </body>
 </html>
