@@ -12,7 +12,6 @@
       --ivory: #faf7f2;
       --cream: #f2ece1;
       --hunter: #1b3b2b;
-      --hunter-dark: #12281d;
       --gold: #b5945b;
       --text-main: #233029;
       --text-muted: #526159;
@@ -36,14 +35,12 @@
       overflow-x: hidden;
     }
 
-    /* Hero Section — Full Uncropped Image Right at the Top */
     .hero {
       width: 100%;
       background-color: var(--ivory);
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
     }
 
     .hero img {
@@ -54,7 +51,6 @@
       object-fit: contain;
     }
 
-    /* Clean Subtle Navigation Strip Below Hero */
     nav.sub-nav {
       background-color: var(--ivory);
       border-bottom: 1px solid rgba(181, 148, 91, 0.3);
@@ -70,7 +66,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       list-style: none;
     }
 
@@ -81,14 +77,8 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      transition: color 0.2s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    /* Content Sections */
     section {
       padding: 4rem 1.5rem;
       max-width: 960px;
@@ -112,4 +102,145 @@
       font-weight: 600;
       text-align: center;
       color: var(--hunter);
-      
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: clamp(0.98rem, 2.5vw, 1.06rem);
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+
+    .divider {
+      width: 64px;
+      height: 1px;
+      background-color: var(--gold);
+      margin: 0 auto 2rem auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.25rem;
+    }
+
+    .card {
+      background-color: var(--cream);
+      border: 1px solid rgba(181, 148, 91, 0.3);
+      border-radius: 6px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--hunter);
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      margin-bottom: 0;
+    }
+
+    footer {
+      background-color: var(--hunter);
+      color: var(--ivory);
+      text-align: center;
+      padding: 2.75rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    footer p {
+      color: rgba(250, 247, 242, 0.85);
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        gap: 0.85rem 1.1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+      }
+
+      section {
+        padding: 3rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <img src="1795809668359.jpg" alt="Villa Mandelli — Isola Rizza, Verona" />
+  </div>
+
+  <nav class="sub-nav" aria-label="Section navigation">
+    <ul class="nav-links">
+      <li><a href="#estate">The Estate</a></li>
+      <li><a href="#equestrian">Polo &amp; Equestrian</a></li>
+      <li><a href="#location">Verona, Italy</a></li>
+      <li><a href="#contact">Inquiries</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="estate">
+      <span class="section-tag">Founded 1589</span>
+      <h2>A Historic Venetian Country Estate</h2>
+      <div class="divider"></div>
+      <p>
+        Set amidst the serene countryside of Isola Rizza in the Province of Verona, Villa Mandelli unites centuries of architectural heritage with private grounds dedicated to sport, horsemanship, and refined Italian living.
+      </p>
+    </section>
+
+    <section id="equestrian">
+      <span class="section-tag">Equestrian &amp; Polo</span>
+      <h2>Private Polo &amp; Training Grounds</h2>
+      <div class="divider"></div>
+      <div class="grid">
+        <div class="card">
+          <h3>Polo &amp; Conditioning</h3>
+          <p>Dedicated grounds and conditioning tracks designed for polo ponies and sport horses in Northern Italy.</p>
+        </div>
+        <div class="card">
+          <h3>Stabling &amp; Care</h3>
+          <p>Thoughtfully appointed stables, paddocks, and daily equine management tailored to performance horses.</p>
+        </div>
+        <div class="card">
+          <h3>Private Hospitality</h3>
+          <p>An intimate setting welcoming riders, guests, and equestrian gatherings in the heart of Veneto.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="location">
+      <span class="section-tag">Isola Rizza &bull; Verona</span>
+      <h2>In the Heart of Veneto</h2>
+      <div class="divider"></div>
+      <p>
+        Minutes from historic Verona and within easy reach of Venice, Lake Garda, and Milan, Villa Mandelli offers quiet privacy surrounded by agricultural estates and open riding country.
+      </p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <p><strong>VILLA MANDELLI</strong> &mdash; Via Mandella, Isola Rizza (VR), Italy</p>
+    <p>Private Inquiries: <a href="mailto:info@villamandelli.com">info@villamandelli.com</a></p>
+  </footer>
+
+</body>
+</html>
