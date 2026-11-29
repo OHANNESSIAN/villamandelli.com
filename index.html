@@ -2,14 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Villa Mandelli — Isola Rizza, Verona</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#12281d;font-family:sans-serif}
+html,body{height:100%;background:#12281d;font-family:sans-serif;overflow:hidden}
 
-/* Whole image, never cropped, fixed behind everything */
-.hero{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;z-index:0}
+/* Blurred copy fills the screen so the photo bleeds top and bottom */
+.bg{position:fixed;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);
+object-fit:cover;filter:blur(22px) brightness(.65);z-index:0}
+
+/* Sharp full photo with faded edges */
+.hero{position:fixed;top:50%;left:0;width:100%;height:auto;
+transform:translateY(-55%);z-index:1;
+-webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)}
+
+/* Footer */
+footer{position:fixed;left:0;bottom:0;width:100%;z-index:10;text-align:center;
+padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));
+background:linear-gradient(to bottom,rgba(18,40,29,0),rgba(18,40,29,.92) 40%);
+color:#e6dfd0;font-size:12px;line-height:1.7;letter-spacing:.5px}
+footer strong{color:#b5945b;letter-spacing:2px;font-size:12px}
+footer a{color:#faf7f2;text-decoration:none}
+footer small{display:block;opacity:.6;font-size:11px;margin-top:4px}
 
 /* Hamburger */
 #burger{position:fixed;top:12px;left:12px;z-index:30;width:40px;height:40px;
@@ -27,7 +43,7 @@ color:#faf7f2;font-size:13px;font-weight:700;letter-spacing:1.5px;padding:14px 0
 border-bottom:1px solid rgba(181,148,91,.3);cursor:pointer}
 #menu button.active{color:#b5945b}
 
-/* Content card — sits at top so the image and mission text stay visible */
+/* Content card */
 .drawer{display:none;position:fixed;top:60px;left:12px;right:12px;max-height:42dvh;
 overflow-y:auto;z-index:20;background:rgba(18,40,29,.88);border:1px solid #b5945b;
 border-radius:8px;padding:18px;color:#faf7f2}
@@ -43,6 +59,7 @@ strong{color:#b5945b}
 </head>
 <body>
 
+<img class="bg" src="1795809668359.jpg" alt="">
 <img class="hero" src="1795809668359.jpg" alt="Villa Mandelli">
 
 <button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -77,26 +94,7 @@ strong{color:#b5945b}
 </div>
 </div>
 
-<script>
-const btns=[...document.querySelectorAll('#menu button')],
-drawer=document.getElementById('drawer'),
-menu=document.getElementById('menu'),
-panels=[...document.querySelectorAll('.panel')];
-
-function go(t){
-  menu.classList.remove('open');
-  panels.forEach(x=>x.classList.remove('active'));
-  if(t==='home'){drawer.classList.remove('open')}
-  else{
-    document.getElementById('p-'+t).classList.add('active');
-    drawer.classList.add('open');
-    drawer.scrollTop=0;
-  }
-  btns.forEach(b=>b.classList.toggle('active',b.dataset.t===t));
-}
-btns.forEach(b=>b.onclick=()=>go(b.dataset.t));
-document.getElementById('closeBtn').onclick=()=>go('home');
-document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
-</script>
-</body>
-</html>
+<footer>
+<strong>VILLA MANDELLI</strong><br>
+Via Mandella, Isola Rizza (VR), Italy<br>
+<a href=
