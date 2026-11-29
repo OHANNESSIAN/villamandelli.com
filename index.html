@@ -2,137 +2,67 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Villa Mandelli — Isola Rizza, Verona</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#12281d;font-family:sans-serif;overflow:hidden}
-
-/* Photo's own top edge (sky) stretched to the top of the page */
-.fill-top,.fill-bottom{position:fixed;left:0;width:100%;z-index:0;
-background-image:url('1795809668359.jpg');background-repeat:no-repeat}
-.fill-top{top:0;height:50%;background-size:100% 6000%;background-position:center top}
-/* Photo's own bottom edge (driveway) stretched to the bottom of the page */
-.fill-bottom{bottom:0;height:62%;background-size:100% 6000%;background-position:center bottom}
-
-/* Full-width photo, edges fade seamlessly into the stretched edges */
-.stage{position:fixed;left:0;top:44%;width:100%;transform:translateY(-50%);z-index:1;
--webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);
-mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent)}
-.stage img{display:block;width:100%;height:auto}
-
-/* Gentle shading so burger and footer stay readable */
-.shade{position:fixed;inset:0;z-index:2;pointer-events:none;
-background:linear-gradient(to bottom,rgba(10,25,18,.35),rgba(10,25,18,0) 20%,rgba(10,25,18,0) 80%,rgba(10,25,18,.55))}
-
-/* Small footer */
-footer{position:fixed;left:0;bottom:0;width:100%;z-index:10;text-align:center;
-padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));
-background:rgba(18,40,29,.6);color:#e6dfd0;font-size:10px;line-height:1.5;letter-spacing:.4px}
-footer strong{color:#b5945b;letter-spacing:1.5px;font-size:10px}
-footer a{color:#faf7f2;text-decoration:none}
-
-/* Hamburger */
-#burger{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:40;
-width:44px;height:44px;background:rgba(18,40,29,.75);border:1px solid #b5945b;
-border-radius:6px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;
-align-items:center;gap:5px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#burger span{display:block;width:22px;height:2px;background:#faf7f2;border-radius:2px;pointer-events:none}
-
-/* Left menu */
-#menu{position:fixed;top:0;left:0;height:100%;width:220px;z-index:35;
-background:rgba(18,40,29,.97);padding:80px 20px 20px;
-visibility:hidden;transform:translateX(-100%);transition:transform .25s,visibility .25s}
-body.menu-open #menu{visibility:visible;transform:translateX(0)}
-#scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.35);display:none}
-body.menu-open #scrim{display:block}
-#menu button{display:block;width:100%;text-align:left;background:none;border:none;
-color:#faf7f2;font-size:13px;font-weight:700;letter-spacing:1.5px;padding:14px 0;
-border-bottom:1px solid rgba(181,148,91,.3);cursor:pointer;touch-action:manipulation}
-#menu button.active{color:#b5945b}
-
-/* Content card */
-.drawer{display:none;position:fixed;top:70px;left:12px;right:12px;max-height:50dvh;
-overflow-y:auto;z-index:20;background:rgba(18,40,29,.92);border:1px solid #b5945b;
-border-radius:8px;padding:18px;color:#faf7f2}
+body{background:#12281d;font-family:sans-serif;color:#233029}
+nav{position:fixed;top:0;left:0;width:100%;z-index:20;background:rgba(27,59,43,.92);border-bottom:1px solid #b5945b;display:flex;justify-content:center;gap:14px;padding:11px 8px}
+nav button{background:none;border:none;color:#faf7f2;font-size:11px;font-weight:700;letter-spacing:1.5px;cursor:pointer}
+nav button.active{color:#b5945b}
+.hero{display:block;width:100vw;height:100vh;height:100dvh;object-fit:cover}
+.drawer{display:none;position:fixed;top:40px;left:0;width:100%;max-height:calc(100dvh - 40px);overflow-y:auto;z-index:15;background:#faf7f2;border-bottom:2px solid #b5945b;padding:22px 18px 28px}
 .drawer.open{display:block}
-.close{float:right;background:none;border:1px solid #b5945b;color:#b5945b;
-padding:4px 10px;border-radius:4px;font-size:12px;font-weight:700;cursor:pointer}
-h2{color:#faf7f2;font-size:20px;margin:10px 0 12px;clear:both}
-p{color:#e6dfd0;line-height:1.6;margin-bottom:10px;font-size:14px}
-strong{color:#b5945b}
+.wrap{max-width:720px;margin:0 auto;text-align:center}
+.close{float:right;background:#f2ece1;border:1px solid #b5945b;color:#1b3b2b;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer}
+h2{color:#1b3b2b;font-size:24px;margin:10px 0 12px;clear:both}
+p{color:#44524a;line-height:1.65;margin-bottom:12px;font-size:15px}
 .panel{display:none}
 .panel.active{display:block}
 </style>
 </head>
 <body>
-
-<div class="fill-top"></div>
-<div class="fill-bottom"></div>
-<div class="stage"><img src="1795809668359.jpg" alt="Villa Mandelli"></div>
-<div class="shade"></div>
-
-<button id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
-<div id="scrim"></div>
-
-<div id="menu">
-<button type="button" class="active" data-t="home">VM HOME</button>
-<button type="button" data-t="history">HISTORY</button>
-<button type="button" data-t="about">ABOUT</button>
-<button type="button" data-t="inquire">INQUIRE</button>
-</div>
-
+<nav>
+<button class="active" data-t="home">VM HOME</button>
+<button data-t="history">HISTORY</button>
+<button data-t="about">ABOUT</button>
+<button data-t="inquire">INQUIRE</button>
+</nav>
+<img class="hero" src="villa Mandelli (boxwood).jpg" alt="Villa Mandelli">
 <div class="drawer" id="drawer">
-<button type="button" class="close" id="closeBtn">CLOSE</button>
-
+<div class="wrap">
+<button class="close" id="closeBtn">CLOSE</button>
 <div class="panel" id="p-history">
 <h2>Founded 1589 — A Historic Venetian Country Estate</h2>
 <p>Set amidst the serene countryside of Isola Rizza in the Province of Verona, Villa Mandelli unites centuries of architectural heritage with private grounds dedicated to sport, horsemanship, and refined Italian living.</p>
 <p>Minutes from historic Verona and within easy reach of Venice, Lake Garda, and Milan, Villa Mandelli offers quiet privacy surrounded by agricultural estates and open riding country in the heart of Veneto.</p>
 </div>
-
 <div class="panel" id="p-about">
-<h2>Private Polo &amp; Training Grounds</h2>
-<p><strong>Polo &amp; Conditioning:</strong> Dedicated grounds and conditioning tracks designed for polo ponies and sport horses in Northern Italy.</p>
-<p><strong>Stabling &amp; Care:</strong> Thoughtfully appointed stables, paddocks, and daily equine management tailored to performance horses.</p>
+<h2>Private Polo & Training Grounds</h2>
+<p><strong>Polo & Conditioning:</strong> Dedicated grounds and conditioning tracks designed for polo ponies and sport horses in Northern Italy.</p>
+<p><strong>Stabling & Care:</strong> Thoughtfully appointed stables, paddocks, and daily equine management tailored to performance horses.</p>
 <p><strong>Private Hospitality:</strong> An intimate setting welcoming riders, guests, and equestrian gatherings in the heart of Veneto.</p>
 </div>
-
 <div class="panel" id="p-inquire">
-<h2>Inquiries &amp; Location</h2>
-<p><strong>VILLA MANDELLI</strong><br>Via Mandella, Isola Rizza (VR), Italy</p>
+<h2>Inquiries & Location</h2>
+<p><strong>VILLA MANDELLI</strong>
+Via Mandella, Isola Rizza (VR), Italy</p>
 <p>Private Inquiries: info@villamandelli.com</p>
 </div>
 </div>
-
-<footer>
-<strong>VILLA MANDELLI</strong> · Via Mandella, Isola Rizza (VR), Italy<br>
-<a href="mailto:info@villamandelli.com">info@villamandelli.com</a> · © 2026
-</footer>
-
+</div>
 <script>
-(function(){
-  var body=document.body,
-      drawer=document.getElementById('drawer'),
-      btns=document.querySelectorAll('#menu button'),
-      panels=document.querySelectorAll('.panel');
-  function closeMenu(){body.classList.remove('menu-open');}
-  function go(t){
-    closeMenu();
-    panels.forEach(function(x){x.classList.remove('active');});
-    if(t==='home'){drawer.classList.remove('open');}
-    else{
-      document.getElementById('p-'+t).classList.add('active');
-      drawer.classList.add('open');
-      drawer.scrollTop=0;
-    }
-    btns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-t')===t);});
-  }
-  document.getElementById('burger').addEventListener('click',function(e){e.preventDefault();body.classList.toggle('menu-open');});
-  document.getElementById('scrim').addEventListener('click',closeMenu);
-  document.getElementById('closeBtn').addEventListener('click',function(){go('home');});
-  btns.forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-t'));});});
-})();
+const btns=[...document.querySelectorAll('nav button')],drawer=document.getElementById('drawer'),panels=[...document.querySelectorAll('.panel')];
+function go(t){
+if(t==='home'){drawer.classList.remove('open');btns.forEach(b=>b.classList.toggle('active',b.dataset.t==='home'));return}
+const p=document.getElementById('p-'+t);
+if(drawer.classList.contains('open')&&p.classList.contains('active')){go('home');return}
+panels.forEach(x=>x.classList.remove('active'));
+p.classList.add('active');drawer.classList.add('open');drawer.scrollTop=0;
+btns.forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+}
+btns.forEach(b=>b.onclick=()=>go(b.dataset.t));
+document.getElementById('closeBtn').onclick=()=>go('home');
 </script>
 </body>
 </html>
