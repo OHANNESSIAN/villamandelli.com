@@ -1,154 +1,86 @@
-<!DOCTYPE html>
+​<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Villa Mandelli — Isola Rizza, Verona</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --ivory: #faf7f2;
-      --cream: #f2ece1;
-      --hunter: #1b3b2b;
-      --hunter-dark: #12281d;
-      --gold: #b5945b;
-      --text-main: #233029;
-      --text-muted: #526159;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--ivory);
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text-main);
-    }
-
-    /* Active Top Menu Bar */
-    .top-menu {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 200;
-      background: rgba(27, 59, 43, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(181, 148, 91, 0.45);
-      padding: 0.75rem;
-    }
-
-    .menu-list {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      list-style: none;
-    }
-
-    .menu-btn {
-      background: none;
-      border: none;
-      color: var(--ivory);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.4rem;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-    }
-
-    .menu-btn:hover,
-    .menu-btn.active {
-      color: var(--gold);
-      border-bottom-color: var(--gold);
-    }
-
-    /* Full-Page Image Using Exact Same Img Path That Worked */
-    .page-photo {
-      display: block;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    /* Slide-Down Information Drawer */
-    .info-drawer {
-      position: fixed;
-      top: 48px;
-      left: 0;
-      width: 100%;
-      max-height: calc(100vh - 48px);
-      max-height: calc(100dvh - 48px);
-      overflow-y: auto;
-      z-index: 150;
-      background-color: var(--ivory);
-      border-bottom: 2px solid var(--gold);
-      box-shadow: 0 12px 32px rgba(18, 40, 29, 0.35);
-      padding: 2rem 1.5rem 2.5rem 1.5rem;
-      display: none;
-    }
-
-    .info-drawer.open {
-      display: block;
-    }
-
-    .drawer-inner {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .close-btn {
-      float: right;
-      background-color: var(--cream);
-      border: 1px solid rgba(181, 148, 91, 0.45);
-      color: var(--hunter);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.65rem;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .tag {
-      display: block;
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-
-    h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.85rem, 5vw, 2.5rem);
-      font-weight: 600;
-      text-align: center;
-      color: var(--hunter);
-      margin-bottom: 1.25rem;
-      line-height: 1.2;
-    }
-
-    p {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 1
-      
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Villa Mandelli — Isola Rizza, Verona</title>
+<link href="[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;600&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;600&display=swap)" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#faf7f2;font-family:'Montserrat',sans-serif;color:#233029}
+.top-menu{position:fixed;top:0;left:0;width:100%;z-index:200;background:rgba(27,59,43,.92);border-bottom:1px solid rgba(181,148,91,.45);padding:.75rem}
+.menu-list{max-width:900px;margin:0 auto;display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem 1.1rem;list-style:none}
+.menu-btn{background:none;border:none;color:#faf7f2;font-family:inherit;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.35rem;cursor:pointer;border-bottom:2px solid transparent}
+.menu-btn.active{color:#b5945b;border-bottom-color:#b5945b}
+.page-photo{display:block;width:100vw;height:100vh;height:100dvh;object-fit:cover;object-position:center}
+.drawer{position:fixed;top:46px;left:0;width:100%;max-height:calc(100dvh - 46px);overflow-y:auto;z-index:150;background:#faf7f2;border-bottom:2px solid #b5945b;box-shadow:0 12px 32px rgba(18,40,29,.35);padding:1.75rem 1.25rem 2.25rem;display:none}
+.drawer.open{display:block}
+.inner{max-width:760px;margin:0 auto}
+.close{float:right;background:#f2ece1;border:1px solid rgba(181,148,91,.45);color:#1b3b2b;font-family:inherit;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .65rem;border-radius:4px;cursor:pointer}
+.tag{display:block;text-align:center;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#b5945b;margin-bottom:.5rem;clear:both;padding-top:.5rem}
+h2{font-family:'Cormorant Garamond',serif;font-size:2rem;text-align:center;color:#1b3b2b;margin-bottom:1.1rem;line-height:1.2}
+p{font-size:.95rem;color:#526159;line-height:1.7;margin-bottom:1rem;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.25rem}
+.card,.box{background:#f2ece1;border:1px solid rgba(181,148,91,.35);border-radius:6px;padding:1.25rem;text-align:center}
+h3{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:#1b3b2b;margin-bottom:.4rem}
+.card p{font-size:.88rem;margin:0}
+.box a{color:#1b3b2b;font-weight:600;text-decoration:none}
+.panel{display:none}
+.panel.active{display:block}
+</style>
+</head>
+<body>
+<header class="top-menu">
+<ul class="menu-list">
+<li><button type="button" class="menu-btn active" data-t="home">VM HOME</button></li>
+<li><button type="button" class="menu-btn" data-t="history">HISTORY</button></li>
+<li><button type="button" class="menu-btn" data-t="about">ABOUT</button></li>
+<li><button type="button" class="menu-btn" data-t="inquire">INQUIRE</button></li>
+</ul>
+</header>
+<img class="page-photo" src="1795809668359.jpg" alt="Villa Mandelli — Isola Rizza, Verona">
+<aside class="drawer" id="drawer">
+<div class="inner">
+<button type="button" class="close" id="closeBtn">Close ✕</button>
+<div class="panel" id="p-history">
+<span class="tag">Founded 1589</span>
+<h2>A Historic Venetian Country Estate</h2>
+<p>Set amidst the serene countryside of Isola Rizza in the Province of Verona, Villa Mandelli unites centuries of architectural heritage with private grounds dedicated to sport, horsemanship, and refined Italian living.</p>
+<p>Minutes from historic Verona and within easy reach of Venice, Lake Garda, and Milan, Villa Mandelli offers quiet privacy surrounded by agricultural estates and open riding country in the heart of Veneto.</p>
+</div>
+<div class="panel" id="p-about">
+<span class="tag">Equestrian & Polo</span>
+<h2>Private Polo & Training Grounds</h2>
+<div class="grid">
+<div class="card"><h3>Polo & Conditioning</h3><p>Dedicated grounds and conditioning tracks designed for polo ponies and sport horses in Northern Italy.</p></div>
+<div class="card"><h3>Stabling & Care</h3><p>Thoughtfully appointed stables, paddocks, and daily equine management tailored to performance horses.</p></div>
+<div class="card"><h3>Private Hospitality</h3><p>An intimate setting welcoming riders, guests, and equestrian gatherings in the heart of Veneto.</p></div>
+</div>
+</div>
+<div class="panel" id="p-inquire">
+<span class="tag">Isola Rizza • Verona</span>
+<h2>Inquiries & Location</h2>
+<div class="box">
+<p><strong>VILLA MANDELLI</strong>
+Via Mandella, Isola Rizza (VR), Italy</p>
+<p>Private Inquiries: <a href="mailto:info@villamandelli.com">info@villamandelli.com</a></p>
+</div>
+</div>
+</div>
+</aside>
+<script>
+const btns=document.querySelectorAll('.menu-btn'),drawer=document.getElementById('drawer'),panels=document.querySelectorAll('.panel');
+function show(t){
+if(t==='home'){drawer.classList.remove('open');btns.forEach(b=>b.classList.toggle('active',b.dataset.t==='home'));return}
+const cur=document.getElementById('p-'+t);
+if(drawer.classList.contains('open')&&cur.classList.contains('active')){show('home');return}
+panels.forEach(p=>p.classList.remove('active'));
+cur.classList.add('active');drawer.classList.add('open');drawer.scrollTop=0;
+btns.forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+}
+btns.forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.getElementById('closeBtn').onclick=()=>show('home');
+</script>
+</body>
+</html>
+​
