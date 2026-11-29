@@ -8,21 +8,27 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#12281d;font-family:sans-serif;overflow:hidden}
 
-/* Soft extension of the photo behind everything, fills the whole screen */
-.bg{position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);
-object-fit:cover;filter:blur(26px) brightness(.6);z-index:0}
+/* Photo's own top edge (sky) stretched to the top of the page */
+.fill-top,.fill-bottom{position:fixed;left:0;width:100%;z-index:0;
+background-image:url('1795809668359.jpg');background-repeat:no-repeat}
+.fill-top{top:0;height:50%;background-size:100% 6000%;background-position:center top}
+/* Photo's own bottom edge (driveway) stretched to the bottom of the page */
+.fill-bottom{bottom:0;height:62%;background-size:100% 6000%;background-position:center bottom}
 
-/* Full-width photo: nothing cropped at the sides, driveway and phrase fully visible */
-.stage{position:fixed;left:0;top:44%;width:100%;aspect-ratio:1080/560;
-transform:translateY(-50%);overflow:hidden;z-index:1;
--webkit-mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 88%,transparent);
-mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 88%,transparent)}
+/* Full-width photo, edges fade seamlessly into the stretched edges */
+.stage{position:fixed;left:0;top:44%;width:100%;transform:translateY(-50%);z-index:1;
+-webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);
+mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent)}
 .stage img{display:block;width:100%;height:auto}
+
+/* Gentle shading so burger and footer stay readable */
+.shade{position:fixed;inset:0;z-index:2;pointer-events:none;
+background:linear-gradient(to bottom,rgba(10,25,18,.35),rgba(10,25,18,0) 20%,rgba(10,25,18,0) 80%,rgba(10,25,18,.55))}
 
 /* Small footer */
 footer{position:fixed;left:0;bottom:0;width:100%;z-index:10;text-align:center;
 padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));
-background:rgba(18,40,29,.85);color:#e6dfd0;font-size:10px;line-height:1.5;letter-spacing:.4px}
+background:rgba(18,40,29,.6);color:#e6dfd0;font-size:10px;line-height:1.5;letter-spacing:.4px}
 footer strong{color:#b5945b;letter-spacing:1.5px;font-size:10px}
 footer a{color:#faf7f2;text-decoration:none}
 
@@ -61,8 +67,10 @@ strong{color:#b5945b}
 </head>
 <body>
 
-<img class="bg" src="1795809668359.jpg" alt="">
+<div class="fill-top"></div>
+<div class="fill-bottom"></div>
 <div class="stage"><img src="1795809668359.jpg" alt="Villa Mandelli"></div>
+<div class="shade"></div>
 
 <button id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
 <div id="scrim"></div>
