@@ -4,35 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Villa Mandelli — Isola Rizza, Verona</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#12281d;font-family:sans-serif;overflow:hidden}
 
-/* Full-bleed photo, top to bottom */
-.bg{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;
-object-position:center;z-index:0}
-.shade{position:fixed;inset:0;z-index:1;pointer-events:none;
-background:linear-gradient(to bottom,rgba(10,25,18,.55),rgba(10,25,18,0) 30%,rgba(10,25,18,0) 60%,rgba(10,25,18,.9))}
+/* Soft extension of the photo behind everything, fills the whole screen */
+.bg{position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);
+object-fit:cover;filter:blur(26px) brightness(.6);z-index:0}
 
-/* Mission statement: stays on every page */
-.mission{position:fixed;left:0;width:100%;top:15%;z-index:5;text-align:center;
-padding:0 24px;pointer-events:none;color:#fff;
-font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-style:italic;
-font-size:30px;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+/* Full-width photo: nothing cropped at the sides, driveway and phrase fully visible */
+.stage{position:fixed;left:0;top:44%;width:100%;aspect-ratio:1080/560;
+transform:translateY(-50%);overflow:hidden;z-index:1;
+-webkit-mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 88%,transparent);
+mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 88%,transparent)}
+.stage img{display:block;width:100%;height:auto}
 
-/* Footer */
+/* Small footer */
 footer{position:fixed;left:0;bottom:0;width:100%;z-index:10;text-align:center;
-padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));
-color:#e6dfd0;font-size:12px;line-height:1.7;letter-spacing:.5px}
-footer strong{color:#b5945b;letter-spacing:2px;font-size:12px}
+padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));
+background:rgba(18,40,29,.85);color:#e6dfd0;font-size:10px;line-height:1.5;letter-spacing:.4px}
+footer strong{color:#b5945b;letter-spacing:1.5px;font-size:10px}
 footer a{color:#faf7f2;text-decoration:none}
-footer small{display:block;opacity:.6;font-size:11px;margin-top:4px}
 
 /* Hamburger */
 #burger{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:40;
-width:44px;height:44px;background:rgba(18,40,29,.6);border:1px solid #b5945b;
+width:44px;height:44px;background:rgba(18,40,29,.75);border:1px solid #b5945b;
 border-radius:6px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;
 align-items:center;gap:5px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #burger span{display:block;width:22px;height:2px;background:#faf7f2;border-radius:2px;pointer-events:none}
@@ -40,8 +36,7 @@ align-items:center;gap:5px;-webkit-tap-highlight-color:transparent;touch-action:
 /* Left menu */
 #menu{position:fixed;top:0;left:0;height:100%;width:220px;z-index:35;
 background:rgba(18,40,29,.97);padding:80px 20px 20px;
-visibility:hidden;transform:translateX(-100%);
-transition:transform .25s,visibility .25s}
+visibility:hidden;transform:translateX(-100%);transition:transform .25s,visibility .25s}
 body.menu-open #menu{visibility:visible;transform:translateX(0)}
 #scrim{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.35);display:none}
 body.menu-open #scrim{display:block}
@@ -52,7 +47,7 @@ border-bottom:1px solid rgba(181,148,91,.3);cursor:pointer;touch-action:manipula
 
 /* Content card */
 .drawer{display:none;position:fixed;top:70px;left:12px;right:12px;max-height:50dvh;
-overflow-y:auto;z-index:20;background:rgba(18,40,29,.9);border:1px solid #b5945b;
+overflow-y:auto;z-index:20;background:rgba(18,40,29,.92);border:1px solid #b5945b;
 border-radius:8px;padding:18px;color:#faf7f2}
 .drawer.open{display:block}
 .close{float:right;background:none;border:1px solid #b5945b;color:#b5945b;
@@ -66,10 +61,8 @@ strong{color:#b5945b}
 </head>
 <body>
 
-<img class="bg" src="1795809668359.jpg" alt="Villa Mandelli">
-<div class="shade"></div>
-
-<div class="mission">World leading polopony superstars</div>
+<img class="bg" src="1795809668359.jpg" alt="">
+<div class="stage"><img src="1795809668359.jpg" alt="Villa Mandelli"></div>
 
 <button id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
 <div id="scrim"></div>
@@ -105,10 +98,8 @@ strong{color:#b5945b}
 </div>
 
 <footer>
-<strong>VILLA MANDELLI</strong><br>
-Via Mandella, Isola Rizza (VR), Italy<br>
-<a href="mailto:info@villamandelli.com">info@villamandelli.com</a>
-<small>© 2026 Villa Mandelli. All rights reserved.</small>
+<strong>VILLA MANDELLI</strong> · Via Mandella, Isola Rizza (VR), Italy<br>
+<a href="mailto:info@villamandelli.com">info@villamandelli.com</a> · © 2026
 </footer>
 
 <script>
@@ -117,13 +108,7 @@ Via Mandella, Isola Rizza (VR), Italy<br>
       drawer=document.getElementById('drawer'),
       btns=document.querySelectorAll('#menu button'),
       panels=document.querySelectorAll('.panel');
-
-  function toggleMenu(e){
-    if(e){e.preventDefault();}
-    body.classList.toggle('menu-open');
-  }
   function closeMenu(){body.classList.remove('menu-open');}
-
   function go(t){
     closeMenu();
     panels.forEach(function(x){x.classList.remove('active');});
@@ -135,13 +120,10 @@ Via Mandella, Isola Rizza (VR), Italy<br>
     }
     btns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-t')===t);});
   }
-
-  document.getElementById('burger').addEventListener('click',toggleMenu);
+  document.getElementById('burger').addEventListener('click',function(e){e.preventDefault();body.classList.toggle('menu-open');});
   document.getElementById('scrim').addEventListener('click',closeMenu);
   document.getElementById('closeBtn').addEventListener('click',function(){go('home');});
-  btns.forEach(function(b){
-    b.addEventListener('click',function(){go(b.getAttribute('data-t'));});
-  });
+  btns.forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-t'));});});
 })();
 </script>
 </body>
