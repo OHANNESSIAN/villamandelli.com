@@ -6,63 +6,57 @@
 <title>Villa Mandelli — Isola Rizza, Verona</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#12281d;font-family:sans-serif;color:#233029}
-nav{position:fixed;top:0;left:0;width:100%;z-index:20;background:rgba(27,59,43,.92);border-bottom:1px solid #b5945b;display:flex;justify-content:center;gap:14px;padding:11px 8px}
-nav button{background:none;border:none;color:#faf7f2;font-size:11px;font-weight:700;letter-spacing:1.5px;cursor:pointer}
-nav button.active{color:#b5945b}
-.hero{display:block;width:100vw;height:100vh;height:100dvh;object-fit:cover}
-.drawer{display:none;position:fixed;top:40px;left:0;width:100%;max-height:calc(100dvh - 40px);overflow-y:auto;z-index:15;background:#faf7f2;border-bottom:2px solid #b5945b;padding:22px 18px 28px}
+body{background:#f2ece1;font-family:sans-serif;color:#1b3b2b}
+.hamb{position:fixed;top:14px;left:14px;z-index:30;width:44px;height:44px;border-radius:6px;background:rgba(27,59,43,.92);border:1px solid #b5945b;color:#faf7f2;font-size:22px;line-height:1;cursor:pointer}
+.hero{display:block;width:100vw;min-height:85vh;object-fit:cover}
+.drawer{display:none;position:fixed;top:0;left:0;width:100%;max-height:88vh;overflow-y:auto;z-index:25;background:#faf7f2;border-bottom:2px solid #b5945b;padding:68px 20px 30px}
 .drawer.open{display:block}
 .wrap{max-width:720px;margin:0 auto;text-align:center}
-.close{float:right;background:#f2ece1;border:1px solid #b5945b;color:#1b3b2b;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer}
-h2{color:#1b3b2b;font-size:24px;margin:10px 0 12px;clear:both}
-p{color:#44524a;line-height:1.65;margin-bottom:12px;font-size:15px}
-.panel{display:none}
-.panel.active{display:block}
+.close{background:#1b3b2b;color:#faf7f2;border:none;padding:6px 14px;border-radius:4px;font-size:12px;font-weight:700;cursor:pointer;margin-bottom:18px}
+.sec{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid rgba(181,148,91,.35)}
+.sec:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+h2{font-size:22px;margin-bottom:8px;color:#1b3b2b}
+h3{font-size:17px;margin:10px 0 4px;color:#1b3b2b}
+p{line-height:1.65;margin-bottom:10px;color:#394a41;font-size:15px}
+footer{background:#1b3b2b;color:#faf7f2;text-align:center;padding:18px 14px;font-size:13px;line-height:1.6;border-top:2px solid #b5945b}
+footer a{color:#e6cf9e;text-decoration:none}
 </style>
 </head>
 <body>
-<nav>
-<button class="active" data-t="home">VM HOME</button>
-<button data-t="history">HISTORY</button>
-<button data-t="about">ABOUT</button>
-<button data-t="inquire">INQUIRE</button>
-</nav>
-<img class="hero" src="villa Mandelli (boxwood).jpg" alt="Villa Mandelli">
+<button class="hamb" id="hamb" aria-label="Menu">☰</button>
+<img class="hero" src="villa%20Mandelli%20%28boxwood%29.jpg" alt="Villa Mandelli — Isola Rizza, Verona">
 <div class="drawer" id="drawer">
 <div class="wrap">
 <button class="close" id="closeBtn">CLOSE</button>
-<div class="panel" id="p-history">
-<h2>Founded 1589 — A Historic Venetian Country Estate</h2>
+<div class="sec">
+<h2>History — Founded 1589</h2>
 <p>Set amidst the serene countryside of Isola Rizza in the Province of Verona, Villa Mandelli unites centuries of architectural heritage with private grounds dedicated to sport, horsemanship, and refined Italian living.</p>
 <p>Minutes from historic Verona and within easy reach of Venice, Lake Garda, and Milan, Villa Mandelli offers quiet privacy surrounded by agricultural estates and open riding country in the heart of Veneto.</p>
 </div>
-<div class="panel" id="p-about">
-<h2>Private Polo & Training Grounds</h2>
-<p><strong>Polo & Conditioning:</strong> Dedicated grounds and conditioning tracks designed for polo ponies and sport horses in Northern Italy.</p>
-<p><strong>Stabling & Care:</strong> Thoughtfully appointed stables, paddocks, and daily equine management tailored to performance horses.</p>
-<p><strong>Private Hospitality:</strong> An intimate setting welcoming riders, guests, and equestrian gatherings in the heart of Veneto.</p>
+<div class="sec">
+<h2>About — Private Polo & Training Grounds</h2>
+<h3>Polo & Conditioning</h3>
+<p>Dedicated grounds and conditioning tracks designed for polo ponies and sport horses in Northern Italy.</p>
+<h3>Stabling & Care</h3>
+<p>Thoughtfully appointed stables, paddocks, and daily equine management tailored to performance horses.</p>
+<h3>Private Hospitality</h3>
+<p>An intimate setting welcoming riders, guests, and equestrian gatherings in the heart of Veneto.</p>
 </div>
-<div class="panel" id="p-inquire">
-<h2>Inquiries & Location</h2>
-<p><strong>VILLA MANDELLI</strong>
-Via Mandella, Isola Rizza (VR), Italy</p>
-<p>Private Inquiries: info@villamandelli.com</p>
+<div class="sec">
+<h2>Inquire</h2>
+<p><strong>VILLA MANDELLI</strong> · Via Mandella, Isola Rizza (VR), Italy</p>
+<p>Private Inquiries: <a href="mailto:info@villamandelli.com">info@villamandelli.com</a></p>
 </div>
 </div>
 </div>
+<footer>
+<div>VILLA MANDELLI · Via Mandella, Isola Rizza (VR), Italy</div>
+<div><a href="mailto:info@villamandelli.com">info@villamandelli.com</a></div>
+</footer>
 <script>
-const btns=[...document.querySelectorAll('nav button')],drawer=document.getElementById('drawer'),panels=[...document.querySelectorAll('.panel')];
-function go(t){
-if(t==='home'){drawer.classList.remove('open');btns.forEach(b=>b.classList.toggle('active',b.dataset.t==='home'));return}
-const p=document.getElementById('p-'+t);
-if(drawer.classList.contains('open')&&p.classList.contains('active')){go('home');return}
-panels.forEach(x=>x.classList.remove('active'));
-p.classList.add('active');drawer.classList.add('open');drawer.scrollTop=0;
-btns.forEach(b=>b.classList.toggle('active',b.dataset.t===t));
-}
-btns.forEach(b=>b.onclick=()=>go(b.dataset.t));
-document.getElementById('closeBtn').onclick=()=>go('home');
+const d=document.getElementById('drawer');
+document.getElementById('hamb').onclick=()=>d.classList.toggle('open');
+document.getElementById('closeBtn').onclick=()=>d.classList.remove('open');
 </script>
 </body>
 </html>
