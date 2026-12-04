@@ -43,7 +43,11 @@ p{font-size:13px;line-height:1.85;color:rgba(250,247,242,.88)}#menu{background:r
 #menu button{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:400;letter-spacing:2.5px;text-transform:uppercase;color:#111;padding:20px 26px;border-bottom:1px solid rgba(0,0,0,.12)}
 #menu button.active{color:#9a7b3f}
 body.menu-open #burger span{background:#111}
-#scrim{background:rgba(0,0,0,.25)}</style>
+#scrim{background:rgba(0,0,0,.25)}#burger span{display:none}
+#burger::after{content:'MENU'}
+#burger{width:auto;height:auto;display:block;left:26px;padding:8px 0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:2.5px;color:#fff}
+body.menu-open #burger{color:#111}
+#menu button{border-bottom:none;font-size:11px;font-weight:600;letter-spacing:2.5px}</style>
 </head>
 <body>
 <div class="stage"><img src="boxwood.jpg" alt="Villa Mandelli — Isola Rizza, Verona"></div>
