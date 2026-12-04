@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://villamandelli.com/sitemap.xml
